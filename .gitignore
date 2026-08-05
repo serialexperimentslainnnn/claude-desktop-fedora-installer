@@ -1,0 +1,7 @@
+# JetBrains IDEs
+.idea/
+*.iml
+
+# Build artifacts
+*.rpm
+*.deb
