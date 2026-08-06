@@ -168,7 +168,6 @@ fingerprints_of() {
   gpg --no-default-keyring --keyring "$1" --with-colons --fingerprint 2>/dev/null \
     | awk -F: '$1 == "pub" { want = 1; next } $1 == "fpr" && want { print $10; want = 0 }'
 }
-git -C /home/dexperiments/PycharmProjects/claude-desktop-fedora-installer log --oneline -5 && git -C /home/dexperiments/PycharmProjects/claude-desktop-fedora-installer status --short
 info "checking the signing key"
 # The published key is re-fetched every run and compared against the pin. Trusting
 # the cache alone would hide a rotation until gpgv failed with an opaque "no public
