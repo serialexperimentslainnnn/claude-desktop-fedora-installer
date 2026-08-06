@@ -168,12 +168,12 @@ fingerprints_of() {
   gpg --no-default-keyring --keyring "$1" --with-colons --fingerprint 2>/dev/null \
     | awk -F: '$1 == "pub" { want = 1; next } $1 == "fpr" && want { print $10; want = 0 }'
 }
-
+git -C /home/dexperiments/PycharmProjects/claude-desktop-fedora-installer log --oneline -5 && git -C /home/dexperiments/PycharmProjects/claude-desktop-fedora-installer status --short
 info "checking the signing key"
 # The published key is re-fetched every run and compared against the pin. Trusting
 # the cache alone would hide a rotation until gpgv failed with an opaque "no public
 # key"; and accepting whatever the URL serves would make the pin decorative — a new
-# key must be a human decision, not something a TLS connection can grant itself.
+# key must be a human decision, not something a TLS connection can grant itself.bbbfe94 First commit
 if "${CURL[@]}" -o "$work/key.asc" -- "$KEY_URL" 2>/dev/null &&
    gpg --dearmor <"$work/key.asc" >"$work/key.gpg" 2>/dev/null; then
   published=$(fingerprints_of "$work/key.gpg")
